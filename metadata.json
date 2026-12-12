@@ -1,0 +1,6 @@
+{
+  "name": "RentaFácil — Gestión Patrimonial para Propietarios",
+  "description": "Sistema modular para propietarios y reinteros de edificios y casas grandes: control de cobros mensuales a jóvenes inquilinos, balance de ingresos reales vs gastos de servicios (luz, agua, internet, teléfono), comparativa de rendimiento por propiedad, garantías y recordatorios en Google Calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

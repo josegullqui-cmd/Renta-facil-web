@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1525" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <linearGradient id="accent" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="55%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="keyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="6" />
+  <path
+    d="M104 246 L256 112 L408 246 L372 246 L372 390 C372 401 363 410 352 410 L160 410 C149 410 140 401 140 390 L140 246 Z"
+    fill="url(#accent)"
+    fill-opacity="0.16"
+    stroke="url(#accent)"
+    stroke-width="24"
+    stroke-linejoin="round"
+  />
+  <circle cx="256" cy="248" r="38" fill="url(#keyGold)" />
+  <circle cx="256" cy="248" r="14" fill="#0A0F1C" />
+  <path
+    d="M242 280 L270 280 L270 364 L242 364 Z M270 320 L300 320 L300 342 L270 342 Z M270 348 L292 348 L292 364 L270 364 Z"
+    fill="url(#keyGold)"
+  />
+</svg>

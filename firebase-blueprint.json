@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "OwnerWorkspace": {
+      "title": "OwnerWorkspace",
+      "description": "Root workspace profile for the private landlord owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "initialized": { "type": "boolean" },
+        "themeMode": { "type": "string", "enum": ["light", "dark"] },
+        "reminderSettings": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "initialized", "createdAt", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Rental building or shared house managed by the landlord.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "direccion": { "type": "string", "maxLength": 200 },
+        "ciudad": { "type": "string", "maxLength": 120 },
+        "tipo": {
+          "type": "string",
+          "enum": ["Edificio de Departamentos", "Casa Grande Compartida", "Conjunto de Suites"]
+        },
+        "totalUnidades": { "type": "number" },
+        "metaMargenNeto": { "type": "number" },
+        "notasOperativas": { "type": "string", "maxLength": 600 },
+        "imagenUrl": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nombre", "direccion", "ciudad", "tipo", "totalUnidades", "metaMargenNeto", "notasOperativas", "createdAt", "updatedAt"]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "Individual rental apartment, suite, or studio inside a property.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "codigo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "piso": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "tipo": {
+          "type": "string",
+          "enum": ["Departamento Exclusivo", "Suite Individual", "Estudio Amoblado", "Habitación con Baño"]
+        },
+        "canonSugerido": { "type": "number" },
+        "estado": { "type": "string", "enum": ["Ocupado", "Disponible", "Mantenimiento"] },
+        "descripcion": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "propertyId", "codigo", "piso", "tipo", "canonSugerido", "estado", "descripcion", "createdAt", "updatedAt"]
+    },
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Tenant contract, rent adjustments, family reference contact, and security deposit.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ocupacion": { "type": "string", "maxLength": 120 },
+        "telefono": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "contactoEmergencia": { "type": "string", "maxLength": 160 },
+        "frecuenciaCobro": {
+          "type": "string",
+          "enum": ["Mensual", "Quincenal (15 días)", "Semanal (7 días)"]
+        },
+        "diaCortePago": { "type": "number" },
+        "fechaInicioContrato": { "type": "string", "maxLength": 20 },
+        "fechaFinContrato": { "type": "string", "maxLength": 20 },
+        "canonBase": { "type": "number" },
+        "modalidadServicios": {
+          "type": "string",
+          "enum": ["all_inclusive", "exclusive_extra", "service_discount"]
+        },
+        "cargosExtra": { "type": "array" },
+        "acuerdoDescuento": { "type": "object" },
+        "depositoGarantia": { "type": "object" },
+        "activo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "propertyId",
+        "unitId",
+        "nombre",
+        "ocupacion",
+        "telefono",
+        "email",
+        "contactoEmergencia",
+        "diaCortePago",
+        "fechaInicioContrato",
+        "fechaFinContrato",
+        "canonBase",
+        "modalidadServicios",
+        "cargosExtra",
+        "depositoGarantia",
+        "activo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RentPayment": {
+      "title": "RentPayment",
+      "description": "Monthly rent collection ticket with optional bank reference and notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodo": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "canonBase": { "type": "number" },
+        "cargosServiciosInquilino": { "type": "number" },
+        "descuentoServiciosAsumidos": { "type": "number" },
+        "totalACobrar": { "type": "number" },
+        "montoPagado": { "type": "number" },
+        "saldoPendiente": { "type": "number" },
+        "fechaVencimiento": { "type": "string", "maxLength": 20 },
+        "fechaPago": { "type": "string", "maxLength": 20 },
+        "metodoPago": {
+          "type": "string",
+          "enum": ["Transferencia Bancaria", "Efectivo", "Depósito", "Billetera Digital"]
+        },
+        "numeroReferencia": { "type": "string", "maxLength": 80 },
+        "estado": { "type": "string", "enum": ["Pagado", "Parcial", "Por vencer", "Atrasado"] },
+        "folioRecibo": { "type": "string", "maxLength": 40 },
+        "notas": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "tenantId",
+        "propertyId",
+        "unitId",
+        "periodo",
+        "canonBase",
+        "cargosServiciosInquilino",
+        "descuentoServiciosAsumidos",
+        "totalACobrar",
+        "montoPagado",
+        "saldoPendiente",
+        "fechaVencimiento",
+        "estado",
+        "folioRecibo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UtilityExpense": {
+      "title": "UtilityExpense",
+      "description": "Monthly utility expense bill (electricity, water, internet, phone, gas) per property.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodo": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "categoria": {
+          "type": "string",
+          "enum": ["Luz Eléctrica", "Agua Potable", "Internet Fibra", "Teléfono Fijo", "Gas", "Áreas Comunes"]
+        },
+        "monto": { "type": "number" },
+        "fechaPago": { "type": "string", "maxLength": 20 },
+        "referenciaMedidor": { "type": "string", "maxLength": 80 },
+        "pagadoPor": { "type": "string", "enum": ["Propietario", "Compensado por Inquilino"] },
+        "inquilinoCompensadorId": { "type": "string", "maxLength": 128 },
+        "notas": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "propertyId",
+        "periodo",
+        "categoria",
+        "monto",
+        "fechaPago",
+        "referenciaMedidor",
+        "pagadoPor",
+        "notas",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/OwnerWorkspace" },
+      "description": "Private owner profile and initialization metadata."
+    },
+    "/users/{userId}/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Rental properties owned by the authenticated landlord."
+    },
+    "/users/{userId}/units/{unitId}": {
+      "schema": { "$ref": "#/entities/Unit" },
+      "description": "Apartments and units belonging to the landlord's properties."
+    },
+    "/users/{userId}/tenants/{tenantId}": {
+      "schema": { "$ref": "#/entities/Tenant" },
+      "description": "Tenant contracts, rent breakdown, reference contacts, and deposits."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/RentPayment" },
+      "description": "Monthly rent collection records, transfer references, and user notes."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/UtilityExpense" },
+      "description": "Property utility bills and expenses."
+    }
+  }
+}

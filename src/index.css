@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* ================================================================
+       MODO ORGÁNICO CLARO (POR DEFECTO)
+       ================================================================ */
+    --bg: #F7F2EA;
+    --surface: #FFFDF9;
+    --surface-elevated: #F2EBE0;
+    --nav-pill: #EFE7DA;
+    --border: #D9CEBC;
+    --border-subtle: #E8DFD1;
+
+    --primary: #8C422B;
+    --primary-hover: #A65339;
+    --primary-bg: #F6E6DF;
+    --on-primary: #FFFDF9;
+
+    --secondary: #556B2F;
+    --secondary-text: #475B25;
+    --secondary-bg: #E9F0DC;
+
+    --hero-from: #3A3528;
+    --hero-to: #4A4232;
+    --hero-border: #574E3D;
+    --hero-text: #EFE7DA;
+    --hero-subtext: #CEC4B2;
+    --hero-cta: #B85B3C;
+    --hero-cta-hover: #C96A4A;
+    --hero-cta-text: #FFFFFF;
+
+    --success-text: #2E6F40;
+    --success-strong: #245933;
+    --success-bg: #DCFCE7;
+
+    --warning-text: #B45309;
+    --warning-strong: #9A4407;
+    --warning-bg: #FEF3C7;
+
+    --danger-text: #B91C1C;
+    --danger-strong: #991B1B;
+    --danger-bg: #FEE2E2;
+
+    --text-primary: #231F1A;
+    --text-secondary: #5E564B;
+    --text-muted: #877D6F;
+  }
+
+  .dark {
+    /* ================================================================
+       MODO ORGÁNICO OSCURO (ESPRESSO CÁLIDO NOCTURNO)
+       ================================================================ */
+    --bg: #1A1713;
+    --surface: #24201B;
+    --surface-elevated: #2E2923;
+    --nav-pill: #3A332A;
+    --border: #3F382E;
+    --border-subtle: #302B24;
+
+    --primary: #E08E73;
+    --primary-hover: #EB9E85;
+    --primary-bg: #3F261D;
+    --on-primary: #1F1612;
+
+    --secondary: #9DB674;
+    --secondary-text: #9DB674;
+    --secondary-bg: #28321C;
+
+    --hero-from: #2E2923;
+    --hero-to: #3D362D;
+    --hero-border: #4F463B;
+    --hero-text: #F2EBE0;
+    --hero-subtext: #C4B9A7;
+    --hero-cta: #E08E73;
+    --hero-cta-hover: #EB9E85;
+    --hero-cta-text: #1F1612;
+
+    --success-text: #56B874;
+    --success-strong: #7AD094;
+    --success-bg: #1A3122;
+
+    --warning-text: #F2B14B;
+    --warning-strong: #F7CA7E;
+    --warning-bg: #362712;
+
+    --danger-text: #E96B6B;
+    --danger-strong: #F39393;
+    --danger-bg: #3A1B1B;
+
+    --text-primary: #F2EBE0;
+    --text-secondary: #B9AFA0;
+    --text-muted: #887E70;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-wrap: balance;
+  }
+
+  .font-mono, .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+   SISTEMA DE SUPERFICIES ORGÁNICO MODERNO (CAPAS LIMPIAS 1px SOLID, CERO NEÓN)
+   ============================================================================ */
+
+.organic-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organic-card-interactive {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organic-card-interactive:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.organic-formula {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.organic-hero {
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
+  border: 1px solid var(--hero-border);
+  border-radius: 24px;
+  color: var(--hero-text);
+}
+
+.organic-modal {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--text-primary);
+}
+
+.organic-topbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.organic-sidebar {
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.organic-bottom-nav {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.organic-btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organic-btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.organic-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.organic-btn-hero {
+  background-color: var(--hero-cta);
+  color: var(--hero-cta-text);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organic-btn-hero:hover:not(:disabled) {
+  background-color: var(--hero-cta-hover);
+}
+
+.organic-btn-hero:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.organic-btn-secondary {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.organic-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-elevated);
+  border-color: var(--primary);
+}
+
+.organic-input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 44px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.organic-input::placeholder {
+  color: var(--text-muted);
+}
+
+.organic-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.organic-action-sq {
+  border-radius: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.organic-action-sq:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ============================================================================
+   ANIMACIONES SÚTILES (INDICADOR MORA + CELEBRACIÓN DE COBRO)
+   ============================================================================ */
+
+@keyframes urgentPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.animate-urgent-dot {
+  animation: urgentPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-celebration-badge {
+  animation: sparkleBurst 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ringDraw {
+  from {
+    stroke-dashoffset: 251.2;
+  }
+}
+
+.animate-ring-progress {
+  animation: ringDraw 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-urgent-dot,
+  .animate-modal-pop,
+  .animate-celebration-badge,
+  .animate-ring-progress,
+  .organic-card-interactive,
+  .organic-btn-primary,
+  .organic-btn-hero {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Scrollbar cálido sutil */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Modo Impresión Limpio para Recibos y Reporte Mensual PDF */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #231F1A !important;
+  }
+  .print-sheet {
+    position: static !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    color: #231F1A !important;
+  }
+}
